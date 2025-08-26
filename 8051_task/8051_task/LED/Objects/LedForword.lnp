@@ -1,0 +1,3 @@
+".\Objects\LedForword.obj" 
+TO ".\Objects\LedForword" 
+PRINT(".\Listings\LedForword.m51")

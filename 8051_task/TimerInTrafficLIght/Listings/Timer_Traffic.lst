@@ -1,0 +1,129 @@
+C51 COMPILER V9.60.0.0   TIMER_TRAFFIC                                                     03/31/2025 13:15:53 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE TIMER_TRAFFIC
+OBJECT MODULE PLACED IN .\Objects\Timer_Traffic.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE Timer_Traffic.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\List
+                    -ings\Timer_Traffic.lst) TABS(2) OBJECT(.\Objects\Timer_Traffic.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2          char n[]={ 0X7E,0X0C,0XB6,0X9E,0XCC,0XDA,0XFA,0X0E,0XFE,0XCE };
+   3          sbit c = P0^0;
+   4          sbit a = P0^1;
+   5          
+   6          void realdealy();
+   7          void realdealy(){
+   8   1        TMOD = 0X01;
+   9   1        TH0 = 0XFC;
+  10   1        TL0 = 0X62;
+  11   1        TR0 =1;
+  12   1        while(TF0==0);
+  13   1        TF0=0;
+  14   1        TR0=0;
+  15   1      }
+  16          
+  17          void green(){
+  18   1       int j,k,i;
+  19   1        a=0;
+  20   1        c=0;
+  21   1        
+  22   1        for(i =0 ;i<3;i++){
+  23   2            for(j=0;j<10;j++){
+  24   3              for(k=0;k<500;k++){
+  25   4              a=0;
+  26   4              c=1;
+  27   4              P2 = n[i];
+  28   4              realdealy();
+  29   4      
+  30   4              a=1;
+  31   4              c=0;
+  32   4              P2=n[j];
+  33   4              //ddelay(7000);
+  34   4              realdealy();
+  35   4              }
+  36   3              
+  37   3          }
+  38   2        }
+  39   1       
+  40   1      }
+  41          void yellow(){
+  42   1      int j, i,k;
+  43   1        a=0;
+  44   1        c=0;
+  45   1        for(i =0 ;i<1;i++){
+  46   2            for(j=0;j<5;j++){
+  47   3              for(k=0;k<500;k++){
+  48   4              a=0;
+  49   4             c=1;
+  50   4              P2 = n[i];
+  51   4              //ddelay(5000);
+  52   4              //realdealy();
+  53   4              a=1;
+  54   4              c=0;
+C51 COMPILER V9.60.0.0   TIMER_TRAFFIC                                                     03/31/2025 13:15:53 PAGE 2   
+
+  55   4              P2=n[j];
+  56   4              //ddelay(7000);
+  57   4              realdealy();
+  58   4              }
+  59   3          }
+  60   2        }
+  61   1      }
+  62          void main(){
+  63   1        
+  64   1       while(1){
+  65   2         //1
+  66   2        P1 = 0X02;
+  67   2         P3 = 0X4C;
+  68   2          green();
+  69   2         
+  70   2        //2
+  71   2        P1 = 0X02;
+  72   2         P3 = 0X4A;
+  73   2         yellow();
+  74   2        
+  75   2        //4
+  76   2        P1 = 0X02;
+  77   2         P3 = 0X61;
+  78   2         green();
+  79   2        //5
+  80   2        P1 = 0X02;
+  81   2         P3 = 0X51;
+  82   2         yellow();
+  83   2        
+  84   2        //7
+  85   2        P1 = 0X03;
+  86   2         P3 = 0X09;
+  87   2         green();
+  88   2        //8
+  89   2        P1 = 0X02;
+  90   2         P3 = 0X89;
+  91   2         yellow();
+  92   2        
+  93   2        //10
+  94   2        P1 = 0X08;
+  95   2         P3 = 0X49;
+  96   2         green();
+  97   2        //11
+  98   2        P1 = 0X04;
+  99   2         P3 = 0X49;
+ 100   2         yellow();
+ 101   2        
+ 102   2          
+ 103   2        }}
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    225    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     10    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

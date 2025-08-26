@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\new_trafiicWithDisplay.obj" 
+TO ".\Objects\new_trafficWithDisplay" 
+PRINT(".\Listings\new_trafficWithDisplay.m51")

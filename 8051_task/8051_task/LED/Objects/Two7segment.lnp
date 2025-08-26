@@ -1,0 +1,3 @@
+".\Objects\Two7segment.obj" 
+TO ".\Objects\Two7segment" 
+PRINT(".\Listings\Two7segment.m51")

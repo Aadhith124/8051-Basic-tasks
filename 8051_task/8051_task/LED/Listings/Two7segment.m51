@@ -1,0 +1,81 @@
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                    02/20/2025  21:12:51  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.2.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\Two7segment.obj TO .\Objects\Two7segment PRINT (.\Listings\Two7segment.m51)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\Two7segment.obj (TWO7SEGMENT)
+
+
+LINK MAP OF MODULE:  .\Objects\Two7segment (TWO7SEGMENT)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0002H     UNIT         ?DT?TWO7SEGMENT
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+                    0000H     0800H                  *** GAP ***
+            CODE    0800H     001FH     UNIT         ?PR?_DELAY?TWO7SEGMENT
+            CODE    081FH     0012H     UNIT         ?PR?LOOP?TWO7SEGMENT
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\Two7segment (TWO7SEGMENT)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\Two7segment (TWO7SEGMENT)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        TWO7SEGMENT
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:00A0H         PUBLIC        P2
+  C:0800H         PUBLIC        _delay
+  C:081FH         PUBLIC        loop
+  D:0008H         PUBLIC        i
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        a
+  C:0800H         LINE#         4
+  C:0800H         LINE#         5
+  C:081EH         LINE#         6
+  -------         ENDPROC       _DELAY
+  -------         PROC          LOOP
+  C:081FH         LINE#         8
+  C:081FH         LINE#         9
+  C:081FH         LINE#         10
+  C:0822H         LINE#         11
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  02/20/2025  21:12:51  PAGE 2
+
+
+  C:0829H         LINE#         12
+  C:082CH         LINE#         13
+  C:082FH         LINE#         15
+  -------         ENDPROC       LOOP
+  -------         ENDMOD        TWO7SEGMENT
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?LOOP?TWO7SEGMENT
+
+*** WARNING L10: CANNOT DETERMINE ROOT SEGMENT
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0031H BYTE ( 2%) *
+******************************************************************************
+
+Program Size: data=10.0 xdata=0 code=49
+LINK/LOCATE RUN COMPLETE.  2 WARNING(S),  0 ERROR(S)

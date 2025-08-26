@@ -1,0 +1,269 @@
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                    02/24/2025  09:18:04  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.2.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\STARTUP.obj, .\Objects\new_trafiicWithDisplay.obj TO .\Objects\new_trafficWithDisp
+>> lay PRINT (.\Listings\new_trafficWithDisplay.m51)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\STARTUP.obj (?C_STARTUP)
+  .\Objects\new_trafiicWithDisplay.obj (NEW_TRAFIICWITHDISPLAY)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  .\Objects\new_trafficWithDisplay (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     000AH     UNIT         ?DT?NEW_TRAFIICWITHDISPLAY
+            IDATA   0012H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     008CH     UNIT         ?C_C51STARTUP
+            CODE    088CH     0053H     UNIT         ?PR?MAIN?NEW_TRAFIICWITHDISPLAY
+            CODE    08DFH     0041H     UNIT         ?PR?DISPLAY?NEW_TRAFIICWITHDISPLAY
+            CODE    0920H     003BH     UNIT         ?PR?_DDELAY?NEW_TRAFIICWITHDISPLAY
+            CODE    095BH     001EH     UNIT         ?PR?GREEN?NEW_TRAFIICWITHDISPLAY
+            CODE    0979H     001EH     UNIT         ?PR?RED?NEW_TRAFIICWITHDISPLAY
+            CODE    0997H     001EH     UNIT         ?PR?YELLOW?NEW_TRAFIICWITHDISPLAY
+            CODE    09B5H     000DH     UNIT         ?C_INITSEG
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\new_trafficWithDisplay (?C_STARTUP)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?NEW_TRAFIICWITHDISPLAY
+  +--> ?C_INITSEG
+
+?PR?MAIN?NEW_TRAFIICWITHDISPLAY
+  +--> ?PR?GREEN?NEW_TRAFIICWITHDISPLAY
+  +--> ?PR?YELLOW?NEW_TRAFIICWITHDISPLAY
+  +--> ?PR?RED?NEW_TRAFIICWITHDISPLAY
+
+?PR?GREEN?NEW_TRAFIICWITHDISPLAY
+  +--> ?PR?_DDELAY?NEW_TRAFIICWITHDISPLAY
+
+?PR?YELLOW?NEW_TRAFIICWITHDISPLAY
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  02/24/2025  09:18:04  PAGE 2
+
+
+  +--> ?PR?_DDELAY?NEW_TRAFIICWITHDISPLAY
+
+?PR?RED?NEW_TRAFIICWITHDISPLAY
+  +--> ?PR?_DDELAY?NEW_TRAFIICWITHDISPLAY
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\new_trafficWithDisplay (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C_STARTUP
+  C:0800H         SEGMENT       ?C_C51STARTUP
+  I:0012H         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0080H         SYMBOL        IDATALEN
+  C:0803H         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:0800H         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+  N:0000H         SYMBOL        XBPSTACKTOP
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+  C:0000H         LINE#         126
+  C:0800H         LINE#         133
+  C:0802H         LINE#         134
+  C:0803H         LINE#         135
+  C:0804H         LINE#         136
+  C:0806H         LINE#         185
+  C:0809H         LINE#         196
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        NEW_TRAFIICWITHDISPLAY
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  C:095BH         PUBLIC        green
+  C:0997H         PUBLIC        yellow
+  C:088CH         PUBLIC        main
+  C:0979H         PUBLIC        red
+  B:0080H.1       PUBLIC        a
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  02/24/2025  09:18:04  PAGE 3
+
+
+  B:0080H.0       PUBLIC        c
+  D:0008H         PUBLIC        n
+  C:0943H         PUBLIC        _ddelay
+  C:08DFH         PUBLIC        display
+  C:0920H         SYMBOL        L?0042
+  -------         PROC          L?0041
+  -------         ENDPROC       L?0041
+  C:0920H         SYMBOL        L?0042
+  -------         PROC          _DDELAY
+  D:0006H         SYMBOL        a
+  -------         DO            
+  D:0004H         SYMBOL        i
+  -------         ENDDO         
+  C:0943H         LINE#         5
+  C:0943H         LINE#         7
+  C:095AH         LINE#         8
+  -------         ENDPROC       _DDELAY
+  -------         PROC          GREEN
+  -------         DO            
+  D:0082H         SYMBOL        j
+  D:0002H         SYMBOL        i
+  -------         ENDDO         
+  C:095BH         LINE#         9
+  C:095BH         LINE#         11
+  C:095EH         LINE#         12
+  C:0961H         LINE#         13
+  C:0961H         LINE#         14
+  C:0961H         LINE#         15
+  C:0961H         LINE#         16
+  C:0961H         LINE#         17
+  C:0961H         LINE#         18
+  C:0961H         LINE#         19
+  C:0961H         LINE#         20
+  C:0964H         LINE#         21
+  C:096DH         LINE#         22
+  C:0978H         LINE#         24
+  -------         ENDPROC       GREEN
+  -------         PROC          RED
+  -------         DO            
+  D:0082H         SYMBOL        j
+  D:0002H         SYMBOL        i
+  -------         ENDDO         
+  C:0979H         LINE#         25
+  C:0979H         LINE#         27
+  C:097CH         LINE#         28
+  C:097FH         LINE#         29
+  C:097FH         LINE#         30
+  C:097FH         LINE#         31
+  C:097FH         LINE#         32
+  C:097FH         LINE#         33
+  C:097FH         LINE#         34
+  C:097FH         LINE#         35
+  C:097FH         LINE#         36
+  C:0982H         LINE#         37
+  C:098BH         LINE#         38
+  C:0996H         LINE#         40
+  -------         ENDPROC       RED
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  02/24/2025  09:18:04  PAGE 4
+
+
+  -------         PROC          YELLOW
+  -------         DO            
+  D:0082H         SYMBOL        j
+  D:0002H         SYMBOL        i
+  -------         ENDDO         
+  C:0997H         LINE#         41
+  C:0997H         LINE#         43
+  C:099AH         LINE#         44
+  C:099DH         LINE#         45
+  C:099DH         LINE#         46
+  C:099DH         LINE#         47
+  C:099DH         LINE#         48
+  C:099DH         LINE#         49
+  C:099DH         LINE#         50
+  C:099DH         LINE#         51
+  C:099DH         LINE#         52
+  C:09A0H         LINE#         53
+  C:09A9H         LINE#         54
+  -------         ENDPROC       YELLOW
+  -------         PROC          DISPLAY
+  -------         DO            
+  D:0082H         SYMBOL        j
+  D:0002H         SYMBOL        i
+  -------         ENDDO         
+  C:08DFH         LINE#         55
+  C:08DFH         LINE#         57
+  C:08E2H         LINE#         58
+  C:08E5H         LINE#         59
+  C:08E7H         LINE#         60
+  C:08E9H         LINE#         61
+  C:08F0H         LINE#         62
+  C:08F7H         LINE#         63
+  C:08F9H         LINE#         64
+  C:08FBH         LINE#         65
+  C:0904H         LINE#         66
+  C:090BH         LINE#         67
+  C:0914H         LINE#         68
+  C:091FH         LINE#         69
+  -------         ENDPROC       DISPLAY
+  -------         PROC          MAIN
+  C:088CH         LINE#         71
+  C:088CH         LINE#         73
+  C:088CH         LINE#         75
+  C:088FH         LINE#         76
+  C:0892H         LINE#         77
+  C:0895H         LINE#         79
+  C:0898H         LINE#         80
+  C:089BH         LINE#         81
+  C:089EH         LINE#         84
+  C:08A1H         LINE#         85
+  C:08A4H         LINE#         86
+  C:08A7H         LINE#         88
+  C:08AAH         LINE#         89
+  C:08ADH         LINE#         90
+  C:08B0H         LINE#         93
+  C:08B3H         LINE#         94
+  C:08B6H         LINE#         95
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  02/24/2025  09:18:04  PAGE 5
+
+
+  C:08B9H         LINE#         97
+  C:08BCH         LINE#         98
+  C:08BFH         LINE#         99
+  C:08C2H         LINE#         102
+  C:08C5H         LINE#         103
+  C:08C8H         LINE#         104
+  C:08CBH         LINE#         106
+  C:08CEH         LINE#         107
+  C:08D1H         LINE#         108
+  C:08D4H         LINE#         110
+  C:08D7H         LINE#         111
+  C:08DAH         LINE#         112
+  C:08DDH         LINE#         114
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        NEW_TRAFIICWITHDISPLAY
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?DISPLAY?NEW_TRAFIICWITHDISPLAY
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0144H BYTE (15%) *
+******************************************************************************
+
+Program Size: data=19.0 xdata=0 code=453
+LINK/LOCATE RUN COMPLETE.  1 WARNING(S),  0 ERROR(S)

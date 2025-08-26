@@ -1,0 +1,126 @@
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                    02/16/2025  17:55:09  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.2.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\LedForword.obj TO .\Objects\LedForword PRINT (.\Listings\LedForword.m51)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\LedForword.obj (LEDFORWORD)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+
+
+LINK MAP OF MODULE:  .\Objects\LedForword (LEDFORWORD)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            IDATA   0008H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     0071H     UNIT         ?PR?MAIN?LEDFORWORD
+            CODE    0871H     0022H     UNIT         ?PR?_DELAY?LEDFORWORD
+            CODE    0893H     000CH     UNIT         ?C_C51STARTUP
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\LedForword (LEDFORWORD)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?LEDFORWORD
+
+?PR?MAIN?LEDFORWORD
+  +--> ?PR?_DELAY?LEDFORWORD
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\LedForword (LEDFORWORD)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        LEDFORWORD
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:00A0H         PUBLIC        P2
+  C:087BH         PUBLIC        _delay
+  C:0800H         PUBLIC        main
+  -------         PROC          L?0009
+  -------         ENDPROC       L?0009
+  -------         PROC          _DELAY
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  02/16/2025  17:55:09  PAGE 2
+
+
+  D:0006H         SYMBOL        a
+  -------         DO            
+  D:0004H         SYMBOL        i
+  -------         ENDDO         
+  C:087BH         LINE#         2
+  C:087BH         LINE#         4
+  C:0892H         LINE#         5
+  -------         ENDPROC       _DELAY
+  -------         PROC          MAIN
+  C:0800H         LINE#         6
+  C:0800H         LINE#         8
+  C:0800H         LINE#         9
+  C:0803H         LINE#         10
+  C:080AH         LINE#         11
+  C:080DH         LINE#         12
+  C:0810H         LINE#         13
+  C:0813H         LINE#         14
+  C:0816H         LINE#         15
+  C:0819H         LINE#         16
+  C:081CH         LINE#         17
+  C:081FH         LINE#         18
+  C:0822H         LINE#         19
+  C:0825H         LINE#         20
+  C:0828H         LINE#         21
+  C:082BH         LINE#         22
+  C:082EH         LINE#         23
+  C:0831H         LINE#         24
+  C:0831H         LINE#         25
+  C:0831H         LINE#         26
+  C:0834H         LINE#         27
+  C:0837H         LINE#         28
+  C:083EH         LINE#         29
+  C:0841H         LINE#         30
+  C:0844H         LINE#         31
+  C:0847H         LINE#         32
+  C:084AH         LINE#         33
+  C:084DH         LINE#         34
+  C:0850H         LINE#         35
+  C:0853H         LINE#         36
+  C:0856H         LINE#         38
+  C:0859H         LINE#         39
+  C:085CH         LINE#         40
+  C:085FH         LINE#         41
+  C:0862H         LINE#         42
+  C:0865H         LINE#         43
+  C:0865H         LINE#         44
+  C:0865H         LINE#         45
+  C:0868H         LINE#         46
+  C:086BH         LINE#         47
+  C:086EH         LINE#         48
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        LEDFORWORD
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0093H BYTE ( 7%) *
+******************************************************************************
+
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  02/16/2025  17:55:09  PAGE 3
+
+
+Program Size: data=9.0 xdata=0 code=162
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

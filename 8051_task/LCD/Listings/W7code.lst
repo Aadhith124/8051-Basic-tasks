@@ -1,0 +1,85 @@
+C51 COMPILER V9.60.0.0   W7CODE                                                            05/31/2025 17:11:43 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE W7CODE
+OBJECT MODULE PLACED IN .\Objects\W7code.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE W7code.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\W7
+                    -code.lst) TABS(2) OBJECT(.\Objects\W7code.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2          sbit rs = P2^0;
+   3          sbit rw = P2^1;
+   4          sbit e = P2^2;
+   5          
+   6          void delay();
+   7          void lcd();
+   8          
+   9          void dat(unsigned char a);
+  10          void show(unsigned char *s);
+  11          
+  12          void main()
+  13          {
+  14   1        lcd();
+  15   1        
+  16   1        while(1){
+  17   2        
+  18   2          dat(' ');
+  19   2          delay();
+  20   2          show("Aadhith....");
+  21   2          delay();
+  22   2        }
+  23   1        
+  24   1      }
+  25          
+  26          void delay(){
+  27   1      int i;
+  28   1      for(i=0;i<1000;i++);}
+  29          void cmd(unsigned char a){
+  30   1       P0=a;
+  31   1      rs=0;
+  32   1      rw=0;
+  33   1      e=1;
+  34   1      delay();
+  35   1      e=0;}
+  36          void lcd(){
+  37   1        
+  38   1       cmd(0X38);
+  39   1       cmd(0X0e);
+  40   1        cmd(0X01);
+  41   1        cmd(0X06);
+  42   1        cmd(0X0c);
+  43   1        cmd(0X80);
+  44   1      }
+  45          
+  46          void dat(unsigned char a){
+  47   1       P0=a;
+  48   1      rs=1;
+  49   1      rw=0;
+  50   1      e=1;
+  51   1      delay();
+  52   1      e=0;
+  53   1      }
+  54          
+C51 COMPILER V9.60.0.0   W7CODE                                                            05/31/2025 17:11:43 PAGE 2   
+
+  55          void show(unsigned char *s){
+  56   1      while(*s){
+  57   2      dat(*s++);
+  58   2      }
+  59   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    135    ----
+   CONSTANT SIZE    =     12    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       3
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

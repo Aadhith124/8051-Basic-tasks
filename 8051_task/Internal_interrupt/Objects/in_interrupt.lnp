@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\timer_interrupt.obj" 
+TO ".\Objects\in_interrupt" 
+PRINT(".\Listings\in_interrupt.m51")

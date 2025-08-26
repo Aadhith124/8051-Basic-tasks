@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\W7code.obj" 
+TO ".\Objects\W7LCDcode" 
+PRINT(".\Listings\W7LCDcode.m51") RAMSIZE(256) 

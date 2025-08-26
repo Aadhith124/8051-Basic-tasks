@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\StringSC.obj" 
+TO ".\Objects\stringSeCom" 
+PRINT(".\Listings\stringSeCom.m51")

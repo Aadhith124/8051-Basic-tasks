@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\Two7seg.obj" 
+TO ".\Objects\Two7seg" 
+PRINT(".\Listings\Two7seg.m51")

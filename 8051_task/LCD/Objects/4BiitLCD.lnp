@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\4_bit_LCD.obj" 
+TO ".\Objects\4BiitLCD" 
+PRINT(".\Listings\4BiitLCD.m51")

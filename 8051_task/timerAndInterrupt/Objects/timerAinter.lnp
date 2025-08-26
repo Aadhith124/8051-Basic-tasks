@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\TandI.obj" 
+TO ".\Objects\timerAinter" 
+PRINT(".\Listings\timerAinter.m51")

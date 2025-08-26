@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\receveir.obj" 
+TO ".\Objects\8051code" 
+PRINT(".\Listings\8051code.m51") RAMSIZE(256) 

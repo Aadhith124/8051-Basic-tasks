@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\ReceCode.obj" 
+TO ".\Objects\RecevierCode" 
+PRINT(".\Listings\RecevierCode.m51")

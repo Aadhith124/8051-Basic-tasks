@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\27segdis.obj" 
+TO ".\Objects\27segdis" 
+PRINT(".\Listings\27segdis.m51")

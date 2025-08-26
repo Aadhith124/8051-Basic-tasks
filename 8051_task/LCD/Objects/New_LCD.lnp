@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\New_LCD.obj" 
+TO ".\Objects\New_LCD" 
+PRINT(".\Listings\New_LCD.m51")

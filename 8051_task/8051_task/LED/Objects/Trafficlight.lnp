@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\Trafficlight.obj" 
+TO ".\Objects\Trafficlight" 
+PRINT(".\Listings\Trafficlight.m51")

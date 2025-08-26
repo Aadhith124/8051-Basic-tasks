@@ -1,0 +1,46 @@
+C51 COMPILER V9.60.0.0   27SEGDIS                                                          02/22/2025 10:21:32 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE 27SEGDIS
+OBJECT MODULE PLACED IN .\Objects\27segdis.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE 27segdis.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\
+                    -27segdis.lst) TABS(2) OBJECT(.\Objects\27segdis.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2          char n[]={ 0X7E,0X0C,0XB6,0X9E,0XCC,0XDA,0XFA,0X0E,0XFE,0XCE };
+   3          sbit c = P3^0;
+   4          sbit a = P3^1;
+   5          void delay(){
+   6   1      int i;
+   7   1      for( i=0 ; i < 30000 ; i++) ;
+   8   1      }
+   9          void main(){
+  10   1        int j, i;
+  11   1        for(i =0 ;i<5;i++){
+  12   2          a=0;
+  13   2          P2=n[i];
+  14   2          
+  15   2         for(j=0;j<10;j++){
+  16   3          
+  17   3          c=0;
+  18   3          P2= n[j];
+  19   3          delay();
+  20   3        }
+  21   2      }
+  22   1        }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     65    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     10    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

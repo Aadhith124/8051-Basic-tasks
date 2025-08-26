@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\7Segment_counter.obj" 
+TO ".\Objects\7SegmentCounter" 
+PRINT(".\Listings\7SegmentCounter.m51")

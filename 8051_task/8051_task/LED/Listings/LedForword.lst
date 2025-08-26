@@ -1,0 +1,76 @@
+C51 COMPILER V9.60.0.0   LEDFORWORD                                                        02/16/2025 17:55:09 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE LEDFORWORD
+OBJECT MODULE PLACED IN .\Objects\LedForword.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE LedForword.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listing
+                    -s\LedForword.lst) TABS(2) OBJECT(.\Objects\LedForword.obj)
+
+line level    source
+
+   1          #include<reg51.h>
+   2          void delay(int a){
+   3   1        int i;
+   4   1        for(i=0;i<a;i++);
+   5   1      }
+   6          void main(){
+   7   1        
+   8   1        while(1){
+   9   2          P2=0X01;
+  10   2          delay(10000);
+  11   2          P2=0X02;
+  12   2          delay(10000);
+  13   2          P2=0X04;
+  14   2          delay(10000);
+  15   2          P2=0X08;
+  16   2          delay(10000);
+  17   2          P2=0X10;
+  18   2          delay(10000);
+  19   2          P2=0X20;
+  20   2          delay(10000);
+  21   2          P2=0X40;
+  22   2          delay(10000);
+  23   2          P2=0X80;
+  24   2          delay(10000);
+  25   2          P2=0xFF;
+  26   2          delay(30000);
+  27   2          P2=0X80;
+  28   2          delay(10000);
+  29   2          P2=0X40;
+  30   2          delay(10000);
+  31   2          P2=0X20;
+  32   2          delay(10000);
+  33   2          P2=0X10;
+  34   2          delay(10000);
+  35   2          P2=0X08;
+  36   2          delay(10000);
+  37   2          
+  38   2          P2=0X04;
+  39   2          delay(10000);
+  40   2          P2=0X02;
+  41   2          delay(10000);
+  42   2          P2=0X01;
+  43   2          delay(10000);
+  44   2          P2 = 0XFF;
+  45   2          delay(30000);
+  46   2          P2=0x00;
+  47   2          delay(30000);
+  48   2        }
+  49   1        
+  50   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    147    ----
+C51 COMPILER V9.60.0.0   LEDFORWORD                                                        02/16/2025 17:55:09 PAGE 2   
+
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

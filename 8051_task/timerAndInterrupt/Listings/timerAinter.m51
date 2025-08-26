@@ -1,0 +1,212 @@
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                    05/30/2025  16:26:21  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.2.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\STARTUP.obj, .\Objects\TandI.obj TO .\Objects\timerAinter PRINT (.\Listings\timerA
+>> inter.m51)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\STARTUP.obj (?C_STARTUP)
+  .\Objects\TandI.obj (TANDI)
+
+
+LINK MAP OF MODULE:  .\Objects\timerAinter (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            IDATA   0008H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0003H     ABSOLUTE     
+                    0006H     000DH                  *** GAP ***
+            CODE    0013H     0003H     ABSOLUTE     
+                    0016H     07EAH                  *** GAP ***
+            CODE    0800H     0046H     UNIT         ?PR?MAIN?TANDI
+            CODE    0846H     0027H     UNIT         ?PR?LED1ON?TANDI
+            CODE    086DH     0027H     UNIT         ?PR?LED2ON?TANDI
+            CODE    0894H     001CH     UNIT         ?PR?_DELAY?TANDI
+            CODE    08B0H     000CH     UNIT         ?C_C51STARTUP
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\timerAinter (?C_STARTUP)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?TANDI
+
+?PR?MAIN?TANDI
+  +--> ?PR?_DELAY?TANDI
+
+*** NEW ROOT ***************************************************
+
+?PR?LED1ON?TANDI
+  +--> ?PR?_DELAY?TANDI
+
+*** NEW ROOT ***************************************************
+
+?PR?LED2ON?TANDI
+  +--> ?PR?_DELAY?TANDI
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  05/30/2025  16:26:21  PAGE 2
+
+
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\timerAinter (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C_STARTUP
+  C:08B0H         SEGMENT       ?C_C51STARTUP
+  I:0008H         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0080H         SYMBOL        IDATALEN
+  C:08B3H         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:08B0H         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+  N:0000H         SYMBOL        XBPSTACKTOP
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+  C:0000H         LINE#         126
+  C:08B0H         LINE#         133
+  C:08B2H         LINE#         134
+  C:08B3H         LINE#         135
+  C:08B4H         LINE#         136
+  C:08B6H         LINE#         185
+  C:08B9H         LINE#         196
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        TANDI
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  B:00A8H.7       PUBLIC        EA
+  C:0898H         PUBLIC        _delay
+  B:0090H.0       PUBLIC        b1
+  B:0090H.1       PUBLIC        b2
+  C:0800H         PUBLIC        main
+  D:0089H         PUBLIC        TMOD
+  C:0846H         PUBLIC        led1on
+  C:086DH         PUBLIC        led2on
+  B:00A8H.1       PUBLIC        ET0
+  B:00A8H.3       PUBLIC        ET1
+  B:0088H.5       PUBLIC        TF0
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  05/30/2025  16:26:21  PAGE 3
+
+
+  B:0088H.7       PUBLIC        TF1
+  D:008CH         PUBLIC        TH0
+  B:00A8H.0       PUBLIC        EX0
+  D:008DH         PUBLIC        TH1
+  B:00A8H.2       PUBLIC        EX1
+  D:008AH         PUBLIC        TL0
+  D:008BH         PUBLIC        TL1
+  B:0088H.4       PUBLIC        TR0
+  B:0088H.6       PUBLIC        TR1
+  B:00A0H.0       PUBLIC        led1
+  B:00A0H.1       PUBLIC        led2
+  B:00A0H.2       PUBLIC        led3
+  B:00A0H.3       PUBLIC        led4
+  C:0894H         SYMBOL        L?0014
+  -------         PROC          L?0013
+  -------         ENDPROC       L?0013
+  C:0894H         SYMBOL        L?0014
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        a
+  -------         DO            
+  D:0004H         SYMBOL        i
+  -------         ENDDO         
+  C:0898H         LINE#         10
+  C:0898H         LINE#         12
+  C:08AFH         LINE#         13
+  -------         ENDPROC       _DELAY
+  -------         PROC          LED1ON
+  C:0846H         LINE#         14
+  C:0857H         LINE#         16
+  C:0859H         LINE#         17
+  C:085CH         LINE#         18
+  C:085EH         LINE#         19
+  -------         ENDPROC       LED1ON
+  -------         PROC          LED2ON
+  C:086DH         LINE#         20
+  C:087EH         LINE#         22
+  C:0880H         LINE#         23
+  C:0883H         LINE#         24
+  C:0885H         LINE#         25
+  -------         ENDPROC       LED2ON
+  -------         PROC          MAIN
+  C:0800H         LINE#         26
+  C:0800H         LINE#         27
+  C:0802H         LINE#         28
+  C:0804H         LINE#         29
+  C:0806H         LINE#         30
+  C:0808H         LINE#         31
+  C:080AH         LINE#         32
+  C:080DH         LINE#         33
+  C:0810H         LINE#         34
+  C:0812H         LINE#         35
+  C:0814H         LINE#         36
+  C:0816H         LINE#         38
+  C:0816H         LINE#         39
+  C:0818H         LINE#         40
+  C:081AH         LINE#         41
+  C:081CH         LINE#         42
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  05/30/2025  16:26:21  PAGE 4
+
+
+  C:081EH         LINE#         44
+  C:0821H         LINE#         45
+  C:0823H         LINE#         46
+  C:0825H         LINE#         47
+  C:0828H         LINE#         48
+  C:082AH         LINE#         49
+  C:082CH         LINE#         50
+  C:082EH         LINE#         51
+  C:0831H         LINE#         52
+  C:0831H         LINE#         53
+  C:0834H         LINE#         54
+  C:0836H         LINE#         55
+  C:0838H         LINE#         56
+  C:083BH         LINE#         57
+  C:083DH         LINE#         58
+  C:083FH         LINE#         59
+  C:0841H         LINE#         60
+  C:0844H         LINE#         61
+  C:0844H         LINE#         62
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        TANDI
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 00C5H BYTE ( 9%) *
+******************************************************************************
+
+Program Size: data=9.0 xdata=0 code=197
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

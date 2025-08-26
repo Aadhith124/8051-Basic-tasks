@@ -1,0 +1,82 @@
+C51 COMPILER V9.60.0.0   RECEVEIR                                                          06/04/2025 17:54:49 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE RECEVEIR
+OBJECT MODULE PLACED IN .\Objects\receveir.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE receveir.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\
+                    -receveir.lst) TABS(2) OBJECT(.\Objects\receveir.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2          
+   3          sbit rs = P2^0;
+   4          sbit rw = P2^1;
+   5          sbit e = P2^2;
+   6          
+   7          void delay(int a){
+   8   1        int i;
+   9   1        for(i = 0;i<a;i++);
+  10   1      }
+  11          void cmd(unsigned char a){
+  12   1        P0 = a;
+  13   1        rw =0;
+  14   1        rs = 0;
+  15   1        e =1;
+  16   1        delay(1000);
+  17   1        e =0 ;
+  18   1      }
+  19          void lcd(){
+  20   1      cmd(0X38);
+  21   1       cmd(0X0e);
+  22   1        cmd(0X01);
+  23   1        cmd(0X06);
+  24   1        cmd(0X0c);
+  25   1        cmd(0X80);
+  26   1      }
+  27          void output(char a){
+  28   1      P0 = a;
+  29   1      rs =1;
+  30   1      rw=0;
+  31   1      e=1;
+  32   1      delay(1000);
+  33   1      e=0;
+  34   1      }
+  35          void lcd_string(char *str){
+  36   1      while(*str != '\0'){
+  37   2      output(*str);
+  38   2      str++;
+  39   2      delay(1000);
+  40   2      }
+  41   1      }
+  42          int main(){
+  43   1       
+  44   1       char a;
+  45   1       lcd();
+  46   1       SCON = 0x50;
+  47   1       TMOD = 0x20;
+  48   1       TH1 = 0XFD;
+  49   1       TR1=1;
+  50   1       while(RI == 0);
+  51   1        a = SBUF;
+  52   1        output(a);
+  53   1        RI = 0;
+  54   1        
+C51 COMPILER V9.60.0.0   RECEVEIR                                                          06/04/2025 17:54:49 PAGE 2   
+
+  55   1        while(1);
+  56   1        }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    132    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

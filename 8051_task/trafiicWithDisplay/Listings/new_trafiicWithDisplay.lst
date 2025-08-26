@@ -1,0 +1,142 @@
+C51 COMPILER V9.60.0.0   NEW_TRAFIICWITHDISPLAY                                            02/24/2025 09:18:04 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE NEW_TRAFIICWITHDISPLAY
+OBJECT MODULE PLACED IN .\Objects\new_trafiicWithDisplay.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE new_trafiicWithDisplay.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRI
+                    -NT(.\Listings\new_trafiicWithDisplay.lst) TABS(2) OBJECT(.\Objects\new_trafiicWithDisplay.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2          char n[]={ 0X7E,0X0C,0XB6,0X9E,0XCC,0XDA,0XFA,0X0E,0XFE,0XCE };
+   3          sbit c = P0^0;
+   4          sbit a = P0^1;
+   5          void ddelay(int a){
+   6   1      int i;
+   7   1      for( i=0 ; i < a; i++) ;
+   8   1      }
+   9          void green(){
+  10   1       int j, i;
+  11   1        for(i =0 ;i<3;i++){
+  12   2            for(j=0;j<10;j++){
+  13   3              a=0;
+  14   3              c=1;
+  15   3              P2 = n[i];
+  16   3              ddelay(5000);
+  17   3              a=1;
+  18   3              c=0;
+  19   3              P2=n[j];
+  20   3              ddelay(7000);
+  21   3          }
+  22   2        }
+  23   1       
+  24   1      }
+  25          void red(){
+  26   1       int j, i;
+  27   1        for(i =0 ;i<3;i++){
+  28   2            for(j=0;j<10;j++){
+  29   3              a=0;
+  30   3              c=1;
+  31   3              P2 = n[i];
+  32   3              ddelay(5000);
+  33   3              a=1;
+  34   3              c=0;
+  35   3              P2=n[j];
+  36   3              ddelay(7000);
+  37   3          }
+  38   2        }
+  39   1       
+  40   1      }
+  41          void yellow(){
+  42   1      int j, i;
+  43   1        for(i =0 ;i<1;i++){
+  44   2            for(j=0;j<10;j++){
+  45   3              a=0;
+  46   3              c=1;
+  47   3              P2 = n[i];
+  48   3              ddelay(5000);
+  49   3              a=1;
+  50   3              c=0;
+  51   3              P2=n[j];
+  52   3              ddelay(7000);
+  53   3          }
+  54   2        }}
+C51 COMPILER V9.60.0.0   NEW_TRAFIICWITHDISPLAY                                            02/24/2025 09:18:04 PAGE 2   
+
+  55          void display(){
+  56   1        int j, i;
+  57   1        for(i =0 ;i<10;i++){
+  58   2            for(j=0;j<10;j++){
+  59   3              a=0;
+  60   3              c=1;
+  61   3              P2 = n[i];
+  62   3              ddelay(10000);
+  63   3              a=1;
+  64   3              c=0;
+  65   3              P2=n[j];
+  66   3              ddelay(30000);
+  67   3          }
+  68   2        }
+  69   1      }
+  70          
+  71          void main(){
+  72   1        
+  73   1       while(1){
+  74   2         //1
+  75   2        P1 = 0X02;
+  76   2         P3 = 0X4C;
+  77   2          green();
+  78   2        //2
+  79   2        P1 = 0X02;
+  80   2         P3 = 0X4A;
+  81   2         yellow();
+  82   2        
+  83   2        //4
+  84   2        P1 = 0X02;
+  85   2         P3 = 0X61;
+  86   2         green();
+  87   2        //5
+  88   2        P1 = 0X02;
+  89   2         P3 = 0X51;
+  90   2         yellow();
+  91   2        
+  92   2        //7
+  93   2        P1 = 0X03;
+  94   2         P3 = 0X09;
+  95   2         green();
+  96   2        //8
+  97   2        P1 = 0X02;
+  98   2         P3 = 0X89;
+  99   2         yellow();
+ 100   2        
+ 101   2        //10
+ 102   2        P1 = 0X08;
+ 103   2         P3 = 0X49;
+ 104   2         green();
+ 105   2        //11
+ 106   2        P1 = 0X04;
+ 107   2         P3 = 0X49;
+ 108   2         yellow();
+ 109   2        //12
+ 110   2        P1 = 0X02;
+ 111   2         P3 = 0X49;
+ 112   2         red();
+ 113   2          
+ 114   2        }}
+
+
+C51 COMPILER V9.60.0.0   NEW_TRAFIICWITHDISPLAY                                            02/24/2025 09:18:04 PAGE 3   
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    297    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     10    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

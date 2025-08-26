@@ -1,0 +1,103 @@
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                    04/13/2025  12:19:51  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.2.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\interrupt_c_code.obj TO .\Objects\interrupt_code PRINT (.\Listings\interrupt_code.
+>> m51)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\interrupt_c_code.obj (INTERRUPT_C_CODE)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+
+
+LINK MAP OF MODULE:  .\Objects\interrupt_code (INTERRUPT_C_CODE)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            IDATA   0008H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0003H     ABSOLUTE     
+                    0006H     000DH                  *** GAP ***
+            CODE    0013H     0003H     ABSOLUTE     
+                    0016H     07EAH                  *** GAP ***
+            CODE    0800H     0010H     UNIT         ?PR?MAIN?INTERRUPT_C_CODE
+            CODE    0810H     000CH     UNIT         ?C_C51STARTUP
+            CODE    081CH     0003H     UNIT         ?PR?ONOFF?INTERRUPT_C_CODE
+            CODE    081FH     0003H     UNIT         ?PR?MOTORON?INTERRUPT_C_CODE
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\interrupt_code (INTERRUPT_C_CODE)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?INTERRUPT_C_CODE
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\interrupt_code (INTERRUPT_C_CODE)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        INTERRUPT_C_CODE
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:00A0H         PUBLIC        P2
+  B:00A8H.7       PUBLIC        EA
+  C:0800H         PUBLIC        main
+  B:00A0H.1       PUBLIC        motor
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  04/13/2025  12:19:51  PAGE 2
+
+
+  B:00A8H.0       PUBLIC        EX0
+  B:0088H.0       PUBLIC        IT0
+  B:00A8H.2       PUBLIC        EX1
+  B:0088H.2       PUBLIC        IT1
+  B:00A0H.0       PUBLIC        LED
+  C:081FH         PUBLIC        motorOn
+  C:081CH         PUBLIC        onOff
+  -------         PROC          ONOFF
+  C:081CH         LINE#         9
+  C:081CH         LINE#         11
+  C:081EH         LINE#         13
+  -------         ENDPROC       ONOFF
+  -------         PROC          MOTORON
+  C:081FH         LINE#         14
+  C:081FH         LINE#         17
+  C:0821H         LINE#         20
+  -------         ENDPROC       MOTORON
+  -------         PROC          MAIN
+  C:0800H         LINE#         22
+  C:0800H         LINE#         23
+  C:0800H         LINE#         25
+  C:0802H         LINE#         26
+  C:0804H         LINE#         27
+  C:0806H         LINE#         28
+  C:0808H         LINE#         29
+  C:080AH         LINE#         32
+  C:080CH         LINE#         33
+  C:080EH         LINE#         35
+  C:080EH         LINE#         36
+  C:080EH         LINE#         38
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        INTERRUPT_C_CODE
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 001CH BYTE ( 1%) *
+******************************************************************************
+
+Program Size: data=9.0 xdata=0 code=43
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

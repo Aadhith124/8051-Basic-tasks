@@ -1,0 +1,63 @@
+C51 COMPILER V9.60.0.0   INTERRUPT_C_CODE                                                  04/13/2025 12:19:51 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE INTERRUPT_C_CODE
+OBJECT MODULE PLACED IN .\Objects\interrupt_c_code.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE interrupt_c_code.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\L
+                    -istings\interrupt_c_code.lst) TABS(2) OBJECT(.\Objects\interrupt_c_code.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2          
+   3          
+   4          
+   5          // Define LED pin
+   6          sbit LED = P2^0;
+   7          sbit motor = P2^1;
+   8          
+   9          void onOff(void) interrupt 0 // ISR for External Interrupt 0
+  10          {
+  11   1          LED = !LED; // Toggle LED
+  12   1          // Note: IE0 flag is cleared automatically for edge-triggered
+  13   1      }
+  14          void motorOn() interrupt 2
+  15          { 
+  16   1      
+  17   1        motor = !motor;
+  18   1        //for(i=0;i<5000;i++);
+  19   1        //motor = 0;
+  20   1      } 
+  21          
+  22          void main(void)
+  23          {
+  24   1          // Configure INT0 as edge-triggered
+  25   1          IT0 = 1;  // 1 = edge-triggered, 0 = level-triggered
+  26   1          IT1 = 1;
+  27   1          EX0 = 1;    // Enable External Interrupt 0
+  28   1          EX1 = 1;
+  29   1          EA = 1;     // Enable global interrupts
+  30   1      
+  31   1          // Initialize LED
+  32   1          LED = 0;
+  33   1          motor = 0;
+  34   1      
+  35   1          while(1)
+  36   1          {
+  37   2              // Main loop does nothing, interrupt handles LED toggle
+  38   2          }
+  39   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     22    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

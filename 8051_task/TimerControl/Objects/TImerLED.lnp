@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\TimerLED.obj" 
+TO ".\Objects\TImerLED" 
+PRINT(".\Listings\TImerLED.m51")

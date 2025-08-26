@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\SerialCom.obj" 
+TO ".\Objects\serialCom" 
+PRINT(".\Listings\serialCom.m51")
